@@ -1,0 +1,12 @@
+{
+  "name": "Earth",
+  "type": "qualitative",
+  "status": "candidate_unvalidated",
+  "colors": [
+    "#7E675A",
+    "#5D6EA6",
+    "#7A948B",
+    "#B88299",
+    "#DCC8A1"
+  ]
+}

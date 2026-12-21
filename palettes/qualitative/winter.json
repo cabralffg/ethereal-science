@@ -1,0 +1,12 @@
+{
+  "name": "Winter",
+  "type": "qualitative",
+  "status": "candidate_unvalidated",
+  "colors": [
+    "#2D3A47",
+    "#7A948B",
+    "#A35B7C",
+    "#CCAE88",
+    "#9896BB"
+  ]
+}

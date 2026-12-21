@@ -1,0 +1,12 @@
+{
+  "name": "Glacier",
+  "type": "sequential",
+  "status": "candidate_unvalidated",
+  "colors": [
+    "#D3D3DF",
+    "#C7C6E8",
+    "#9896BB",
+    "#5D6EA6",
+    "#34487A"
+  ]
+}
