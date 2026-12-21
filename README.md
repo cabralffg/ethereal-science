@@ -38,6 +38,8 @@ palettes/
 catalogue/
   colours.json
   validation-issues.md
+R/
+  ethereal.R
 accessibility/
   colorblind-simulations/
   grayscale/
@@ -62,6 +64,32 @@ Do not describe a palette as “colourblind-safe” until it has been tested and
 ## Use
 
 The JSON files can be used as source data in R, Python or other plotting workflows. Code examples and tested export workflows will be added as they are validated.
+
+### R
+
+`R/ethereal.R` reads the catalogue and the palette families and exposes them as
+`PAL`, `pal_cat()`, `pal_seq()` and `pal_div()`, together with ggplot2 scales and
+a `tema_lab()` theme. It requires `jsonlite`; `ggplot2` is needed only for the
+scale and theme helpers.
+
+```r
+# from the repository root
+source("R/ethereal.R")
+
+# from a project folder that sits beside the repository
+source("../ethereal-science/R/ethereal.R")
+```
+
+The loader locates `catalogue/colours.json` by searching the working directory,
+its parent, and an `ethereal-science/` folder in either. If the repository lives
+elsewhere, point at it explicitly with `options(ethereal.root = "/path/to/repo")`
+or the `ETHEREAL_ROOT` environment variable.
+
+Loading a palette whose status is `candidate_unvalidated` raises a warning on
+purpose; see **Current validation status**. The default roles (`COR_UP`,
+`COR_DOWN`, `COR_NS`, `COR_NEUTRA`, `COR_ALERTA`) and the redundant point shapes
+(`FORMA_UP`, `FORMA_DOWN`, `FORMA_NS`) are starting points, not validated
+recommendations.
 
 ## Licence
 
