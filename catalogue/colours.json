@@ -469,9 +469,8 @@
     {
       "id": "blush_quartz",
       "original_name": "blush_quartz",
-      "hex": "#E8DICC",
-      "valid_hex": false,
-      "status": "pending_correction"
+      "hex": "#E8D1CC",
+      "valid_hex": true
     },
     {
       "id": "muted_mauve",
