@@ -70,3 +70,26 @@ This repository is released under the MIT License. See [LICENSE](LICENSE).
 ## Contributions
 
 Suggestions for palette refinements, accessibility tests, additional scientific plotting examples and documentation are welcome. Please preserve original colour records when proposing catalogue changes, and document any renaming or correction explicitly.
+
+
+## Reproducible examples
+
+Install the dependencies for the language you use, then run the scripts from the repository root.
+
+**Python / Matplotlib**
+```bash
+python -m pip install -r examples/python/requirements.txt
+python examples/python/ethereal_examples.py
+python accessibility/python/test_palettes.py
+```
+
+**R / ggplot2**
+```r
+install.packages(c("jsonlite", "ggplot2", "colorspace", "farver"))
+```
+```bash
+Rscript examples/ggplot2/ethereal_examples.R
+Rscript accessibility/R/test_palettes.R
+```
+
+The plotting examples use synthetic data. Accessibility diagnostics write screening reports and colour-simulation swatches under `accessibility/reports/`. These reports are not accessibility certifications. See [the accessibility workflow](accessibility/README.md) for interpretation and limitations.
