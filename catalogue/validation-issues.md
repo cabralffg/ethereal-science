@@ -1,8 +1,5 @@
 # Catalogue and validation notes
 
-## Invalid HEX value
-- `blush_quartz`: supplied as `#E8DICC`. This is invalid because `I` is not a hexadecimal digit. It is excluded from palettes pending confirmation; no replacement is inferred.
-
 ## Duplicate names with different values
 - `dusty_rose` occurs as `#D0A19D` and `#DCAE96`. Both are retained as separate records with IDs `dusty_rose_1` and `dusty_rose_2`.
 
