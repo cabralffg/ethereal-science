@@ -58,11 +58,13 @@ rows <- lapply(palette_files, function(path) {
   )
   if (identical(p$type, "divergent")) {
     mid <- if (is.null(p$midpoint_index)) ceiling(length(lum) / 2) else p$midpoint_index + 1
-    left <- lum[seq_len(mid)]
-    right <- rev(lum[mid:length(lum)])
-    n <- min(length(left), length(right))
-    result$divergent_midpoint_luminance_balance <-
-      round(mean(abs(left[(length(left)-n+1):length(left)] - right[seq_len(n)])), 4)
+    left_arm <- rev(lum[seq_len(mid - 1)])
+    right_arm <- lum[(mid + 1):length(lum)]
+    n <- min(length(left_arm), length(right_arm))
+    if (n > 0) {
+      result$divergent_midpoint_luminance_balance <-
+        round(mean(abs(left_arm[seq_len(n)] - right_arm[seq_len(n)])), 4)
+    }
   }
   for (type in c("protan", "deutan", "tritan")) {
     simulated <- simulate_cvd(hex, type)

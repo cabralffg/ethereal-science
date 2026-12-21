@@ -86,6 +86,7 @@ def inspect_palette(path: Path) -> dict:
     deltas = pairwise_delta_e76(rgbs)
     result = {
         "palette": data["name"],
+        "path": str(path.relative_to(ROOT)),
         "type": data["type"],
         "n_colours": len(colours),
         "min_pairwise_deltaE76": round(min(deltas), 2) if deltas else "",
@@ -99,12 +100,12 @@ def inspect_palette(path: Path) -> dict:
     }
     if data["type"] == "divergent":
         mid = int(data.get("midpoint_index", len(lums) // 2))
-        left = lums[:mid + 1]
-        right = list(reversed(lums[mid:]))
-        n = min(len(left), len(right))
+        left_arm = list(reversed(lums[:mid]))
+        right_arm = lums[mid + 1:]
+        n = min(len(left_arm), len(right_arm))
         result["divergent_midpoint_luminance_balance"] = round(
-            float(np.mean(np.abs(np.array(left[-n:]) - np.array(right[:n])))), 4
-        )
+            float(np.mean(np.abs(np.array(left_arm[:n]) - np.array(right_arm[:n])))), 4
+        ) if n else ""
 
     for kind in ("protanomaly", "deuteranomaly", "tritanomaly"):
         simulated = simulate_cvd(colours, kind)
@@ -138,9 +139,7 @@ def main() -> None:
     # Render swatch sheets for normal vision and, when installed, simulated CVD.
     import matplotlib.pyplot as plt
     for row in results:
-        name = row["palette"]
-        source = next(p for p in PALETTE_DIR.rglob("*.json")
-                      if json.loads(p.read_text(encoding="utf-8"))["name"] == name)
+        source = ROOT / row["path"]
         colours = json.loads(source.read_text(encoding="utf-8"))["colors"]
         variants = [("original", colours)]
         for kind in ("protanomaly", "deuteranomaly", "tritanomaly"):
