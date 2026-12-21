@@ -2,6 +2,13 @@
 
 **Ethereal Science** is a curated collection of soft, dusty, misty and vintage-inspired colour palettes for scientific data visualisation.
 
+![Scientific figure types rendered with Ethereal Science palettes](docs/overview.png)
+
+*Volcano plot, heatmap, PCA, group comparison and correlation matrix, drawn
+with the Glacier and Orchid families. Plotted values are synthetic. Colour is
+supplemented by point shape in the scatter panels; the grouped bars rely on a
+lightness progression.*
+
 The project brings together an aesthetic visual identity and a careful approach to data communication. It is designed for figures from molecular biology, oncology, transcriptomics, microbiome research and ecology.
 
 > **Accessibility note:** these palettes are experimental design resources, not a certification of accessibility. No palette is universally safe for every form of colour-vision deficiency, display, print process or viewing condition. Evaluate each palette in the context of its intended use.
